@@ -1,0 +1,46 @@
+# YOLO训练配置文件
+# 适用于排球识别任务
+
+# 类别列表（当前只有排球一个类别）
+classes:
+  - volleyball
+
+# ROI区域配置（可以通过程序从视频中选择）
+roi:
+  x: 0      # ROI左上角X坐标
+  y: 0      # ROI左上角Y坐标
+  w: 640    # ROI宽度
+  h: 480    # ROI高度
+
+# 图像预处理配置
+preprocess:
+  enabled: true              # 是否启用预处理
+  
+  # CLAHE对比度增强
+  clahe_enabled: true
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  
+  # 二值化配置
+  binary_enabled: true
+  binary_method: adaptive    # 'adaptive', 'threshold', 'otsu'
+  binary_threshold: 130      # 当binary_method='threshold'时使用
+  adaptive_block_size: 11    # 当binary_method='adaptive'时使用
+  adaptive_c: 3              # 当binary_method='adaptive'时使用
+  
+  # 形态学操作
+  morph_enabled: true
+  morph_open_kernel: [1, 1]      # 开运算核大小，[0, 0]表示禁用
+  morph_close_kernel: [1, 1]     # 闭运算核大小，[0, 0]表示禁用
+  
+  # 噪声过滤
+  denoise_enabled: false
+  connected_components_min_area: 15
+
+# 训练配置
+training:
+  epochs: 50           # 训练轮数
+  imgsz: 640           # 输入图像大小
+  batch_size: 8        # 批次大小（根据GPU内存调整）
+  device: cuda         # 'cuda' 或 'cpu'
+
